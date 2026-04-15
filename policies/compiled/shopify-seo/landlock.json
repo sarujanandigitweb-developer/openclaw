@@ -1,0 +1,20 @@
+{
+  "agent": "shopify-seo",
+  "type": "landlock",
+  "compiled_at": "2026-04-15T04:50:37.793411",
+  "read_paths": [
+    "/opt/openclaw/configs/seo/",
+    "/opt/openclaw/runtime/",
+    "/opt/openclaw/logs/seo/"
+  ],
+  "write_paths": [
+    "/opt/openclaw/logs/seo/"
+  ],
+  "read_only_paths": [
+    "/opt/openclaw/configs/seo/",
+    "/opt/openclaw/runtime/"
+  ],
+  "read_write_paths": [
+    "/opt/openclaw/logs/seo/"
+  ]
+}

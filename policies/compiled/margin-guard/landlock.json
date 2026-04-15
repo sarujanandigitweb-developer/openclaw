@@ -1,0 +1,20 @@
+{
+  "agent": "margin-guard",
+  "type": "landlock",
+  "compiled_at": "2026-04-15T04:50:37.780225",
+  "read_paths": [
+    "/opt/openclaw/configs/margin/",
+    "/opt/openclaw/runtime/",
+    "/opt/openclaw/logs/margin/"
+  ],
+  "write_paths": [
+    "/opt/openclaw/logs/margin/"
+  ],
+  "read_only_paths": [
+    "/opt/openclaw/configs/margin/",
+    "/opt/openclaw/runtime/"
+  ],
+  "read_write_paths": [
+    "/opt/openclaw/logs/margin/"
+  ]
+}

@@ -1,0 +1,56 @@
+# /policies/scout.yaml
+# Agent: Scout (Agent 1 — Orchestrator)
+# Purpose: Runs HEARTBEAT cycle, coordinates all agents, assembles briefings,
+#          sends WhatsApp alerts, writes TV dashboard data
+
+agent: scout
+
+filesystem:
+  read:
+    # Required: Scout reads its own config for HEARTBEAT schedule and thresholds
+    - /opt/openclaw/configs/scout/
+    # Required: Scout reads runtime config shared by all agents
+    - /opt/openclaw/runtime/
+    # Required: Scout reads its own logs for context and error recovery
+    - /opt/openclaw/logs/scout/
+    # Required: Scout reads agent scripts to launch them via subprocess
+    - /opt/openclaw/agents/
+  write:
+    # Required: Scout writes HEARTBEAT logs, briefing logs, error logs
+    - /opt/openclaw/logs/scout/
+
+network:
+  allow:
+    # Required: Postgres database connection for reading agent alerts and writing briefings
+    - localhost:5432
+    # Required: Claude API for any AI-assisted briefing formatting (future)
+    - api.anthropic.com:443
+    # Required: WhatsApp Business API for sending domain owner briefings
+    - api.whatsapp.com:443
+  deny:
+    # Mandatory: block all other outbound connections
+    - "*"
+
+postgres:
+  role: openclaw_scout
+  tables:
+    # Scout-owned tables (INSERT/UPDATE)
+    - heartbeat_log: [SELECT, INSERT, UPDATE]
+    - briefing_log: [SELECT, INSERT, UPDATE]
+    - dashboard_snapshots: [SELECT, INSERT]
+    - scout_priority_queue: [SELECT, INSERT, DELETE]
+    - escalation_display: [SELECT, INSERT, UPDATE]
+    - immediate_escalation_log: [SELECT, INSERT]
+    # Scout reads all agent output tables (SELECT only)
+    - registered_agents: [SELECT, UPDATE]
+    - domain_owners: [SELECT]
+    - decay_alerts: [SELECT]
+    - margin_alerts: [SELECT]
+    - ppc_alerts: [SELECT]
+    - sku_audit_alerts: [SELECT]
+    - dev_alerts: [SELECT]
+    - seo_rescue_queue: [SELECT]
+    - asin_daily_snapshots: [SELECT]
+    - margin_daily: [SELECT]
+    - ppc_run_log: [SELECT]
+    - decay_agent_run_log: [SELECT]

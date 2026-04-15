@@ -1,0 +1,41 @@
+# /policies/shopify-seo.yaml
+# Agent: Shopify SEO Rescue (Agent 7)
+# Purpose: Generates improved Shopify product content via Claude API,
+#          queues for human approval before deployment
+# WARNING: WRITE-CAPABLE AGENT — requires OpenShell before production
+
+agent: shopify-seo
+
+filesystem:
+  read:
+    # Required: agent reads SEO config
+    - /opt/openclaw/configs/seo/
+    # Required: shared runtime config
+    - /opt/openclaw/runtime/
+    # Required: own logs
+    - /opt/openclaw/logs/seo/
+  write:
+    # Required: agent writes SEO analysis logs
+    - /opt/openclaw/logs/seo/
+
+network:
+  allow:
+    # Required: Postgres for product data and approval queue
+    - localhost:5432
+    # Required: Claude API for content generation
+    - api.anthropic.com:443
+    # Required: Shopify API for product catalogue read and content deployment
+    - ledsone.myshopify.com:443
+  deny:
+    # Mandatory: block all other outbound connections
+    - "*"
+
+postgres:
+  role: openclaw_shopify_seo
+  tables:
+    - gsc_product_data: [SELECT]
+    - shopify_products: [SELECT]
+    # WRITE-CAPABLE: this agent writes proposed content for human approval
+    - seo_rescue_queue: [SELECT, INSERT, UPDATE]
+    - seo_actions_log: [SELECT, INSERT]
+    - seo_rescue_run_log: [SELECT, INSERT, UPDATE]

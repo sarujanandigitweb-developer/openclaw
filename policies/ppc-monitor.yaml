@@ -1,0 +1,49 @@
+# /policies/ppc-monitor.yaml
+# Agent: PPC Monitor (Agent 4)
+# Purpose: Monitors Amazon PPC campaigns, detects 12 alert types,
+#          identifies Bleeding Giants, stock/buybox/return rate gates
+
+agent: ppc-monitor
+
+filesystem:
+  read:
+    # Required: agent reads PPC thresholds and ACOS targets
+    - /opt/openclaw/configs/ppc/
+    # Required: shared runtime config
+    - /opt/openclaw/runtime/
+    # Required: own logs
+    - /opt/openclaw/logs/ppc/
+  write:
+    # Required: agent writes PPC analysis logs
+    - /opt/openclaw/logs/ppc/
+
+network:
+  allow:
+    # Required: Postgres for campaign data and writing alerts
+    - localhost:5432
+    # Required: Claude API
+    - api.anthropic.com:443
+    # Required: Amazon Advertising API for campaign/keyword data pull
+    - advertising.amazon.com:443
+  deny:
+    # Mandatory: block all other outbound connections
+    - "*"
+
+postgres:
+  role: openclaw_ppc_monitor
+  tables:
+    # Read from other agents
+    - asin_daily_snapshots: [SELECT]
+    - margin_daily: [SELECT]
+    - margin_alerts: [SELECT]
+    - domain_owners: [SELECT]
+    # Agent output tables
+    - ppc_daily: [SELECT, INSERT]
+    - ppc_baseline: [SELECT, INSERT, UPDATE]
+    - ppc_alerts: [SELECT, INSERT]
+    - ppc_search_terms: [SELECT, INSERT]
+    - ppc_budget_log: [SELECT, INSERT]
+    - ppc_run_log: [SELECT, INSERT, UPDATE]
+    - ppc_daily_summary: [SELECT, INSERT]
+    # Escalation
+    - escalation_display: [INSERT]

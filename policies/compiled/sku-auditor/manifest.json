@@ -1,0 +1,8 @@
+{
+  "agent": "sku-auditor",
+  "source_policy": "/opt/openclaw/policies/sku-auditor.yaml",
+  "compiled_at": "2026-04-15T04:50:37.797477",
+  "landlock": true,
+  "nftables": true,
+  "postgres": true
+}

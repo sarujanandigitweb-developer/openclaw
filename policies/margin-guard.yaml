@@ -1,0 +1,44 @@
+# /policies/margin-guard.yaml
+# Agent: Margin Guard (Agent 3)
+# Purpose: Calculates net margin per SKU, detects erosion, classifies cause,
+#          identifies High-Volume Eroders
+
+agent: margin-guard
+
+filesystem:
+  read:
+    # Required: agent reads its own config for margin thresholds
+    - /opt/openclaw/configs/margin/
+    # Required: shared runtime config
+    - /opt/openclaw/runtime/
+    # Required: own logs for context
+    - /opt/openclaw/logs/margin/
+  write:
+    # Required: agent writes margin calculation logs, error logs
+    - /opt/openclaw/logs/margin/
+
+network:
+  allow:
+    # Required: Postgres database for cost data and writing alerts
+    - localhost:5432
+    # Required: Claude API for future AI analysis
+    - api.anthropic.com:443
+  deny:
+    # Mandatory: block all other outbound connections
+    - "*"
+
+postgres:
+  role: openclaw_margin_guard
+  tables:
+    # Read-only source tables
+    - sku_cogs: [SELECT]
+    - sku_postage_rates: [SELECT]
+    - sku_replacements: [SELECT]
+    - asin_daily_snapshots: [SELECT]
+    # Agent output tables
+    - margin_daily: [SELECT, INSERT]
+    - margin_baseline: [SELECT, INSERT, UPDATE]
+    - margin_alerts: [SELECT, INSERT]
+    - margin_config_log: [SELECT, INSERT]
+    # Escalation for RED band
+    - escalation_display: [INSERT]

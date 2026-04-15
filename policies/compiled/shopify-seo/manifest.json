@@ -1,0 +1,8 @@
+{
+  "agent": "shopify-seo",
+  "source_policy": "/opt/openclaw/policies/shopify-seo.yaml",
+  "compiled_at": "2026-04-15T04:50:37.794030",
+  "landlock": true,
+  "nftables": true,
+  "postgres": true
+}

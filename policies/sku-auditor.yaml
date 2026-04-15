@@ -1,0 +1,41 @@
+# /policies/sku-auditor.yaml
+# Agent: SKU Auditor (Agent 5)
+# Purpose: Audits full SKU catalogue for listing health, NNV detection
+
+agent: sku-auditor
+
+filesystem:
+  read:
+    # Required: agent reads audit config
+    - /opt/openclaw/configs/sku/
+    # Required: shared runtime config
+    - /opt/openclaw/runtime/
+    # Required: own logs
+    - /opt/openclaw/logs/sku/
+  write:
+    # Required: agent writes audit logs
+    - /opt/openclaw/logs/sku/
+
+network:
+  allow:
+    # Required: Postgres for SKU data
+    - localhost:5432
+    # Required: Claude API
+    - api.anthropic.com:443
+    # Required: Amazon Seller Central for listing data
+    - sellercentral.amazon.co.uk:443
+  deny:
+    # Mandatory: block all other outbound connections
+    - "*"
+
+postgres:
+  role: openclaw_sku_auditor
+  tables:
+    - asin_daily_snapshots: [SELECT]
+    - margin_daily: [SELECT]
+    - sku_cogs: [SELECT]
+    - asin_watchlist: [SELECT]
+    - sku_audit_log: [SELECT, INSERT]
+    - sku_flags: [SELECT, INSERT]
+    - sku_audit_alerts: [SELECT, INSERT]
+    - sku_auditor_run_log: [SELECT, INSERT, UPDATE]

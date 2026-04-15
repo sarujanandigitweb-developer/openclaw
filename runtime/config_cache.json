@@ -1,0 +1,301 @@
+{
+  "version": "1.0",
+  "saved_at": "2026-04-10T00:00:00Z",
+  "saved_by": "seed_file",
+  "config": {
+
+    "global": {
+      "vat_pct": 0.20,
+      "cogs_pct": 0.20,
+      "band_purple_floor": 0.40,
+      "band_darkgreen_floor": 0.25,
+      "band_yellow_floor": 0.15,
+      "band_amber_floor": 0.00
+    },
+
+    "scout": {
+      "heartbeat_start_time": "01:00",
+      "heartbeat_run_days": "MON,TUE,WED,THU,FRI",
+      "heartbeat_skip_dates": "",
+      "heartbeat_retry_on_fail": true,
+      "briefing_domain_time": "04:00",
+      "briefing_max_issues_domain": 5,
+      "tv_top_issues_display_count": 10,
+      "tv_realtime_refresh_seconds": 30,
+      "escalation_banner_expiry_minutes": 120,
+      "weekend_urgent_threshold": "RED",
+      "weekend_alert_recipients": "admin_manager,ops_manager",
+      "monday_include_weekend_summary": true,
+      "priority_weight_severity": 0.40,
+      "priority_weight_revenue": 0.30,
+      "priority_weight_consecutive": 0.15,
+      "priority_weight_agent": 0.10,
+      "priority_weight_special": 0.05,
+      "agent_priority_decay": 1.0,
+      "agent_priority_margin": 1.0,
+      "agent_priority_ppc": 0.9,
+      "agent_priority_sku": 0.8,
+      "agent_priority_dev": 0.6,
+      "agent_priority_seo": 0.7,
+      "deduplication_enabled": true,
+      "escalation_ppc_budget_threshold_pct": 20,
+      "agent_timeout_decay": 60,
+      "agent_timeout_margin": 90,
+      "agent_timeout_ppc": 60,
+      "agent_timeout_sku": 120,
+      "agent_timeout_dev": 30,
+      "agent_timeout_seo": 90
+    },
+
+    "asin_decay": {
+      "hr_optimal": 0.70,
+      "hr_mild": 0.50,
+      "hr_moderate": 0.30,
+      "hr_severe": 0.30,
+      "hr_min_history": 30,
+
+      "hr_optimal__lighting": 0.70,
+      "hr_optimal__mirrors": 0.70,
+      "hr_optimal__textiles": 0.70,
+      "hr_optimal__home_decor": 0.70,
+
+      "dc_cvr_benchmark": 0.05,
+      "dc_cvr_benchmark__lighting": 0.04,
+      "dc_cvr_benchmark__mirrors": 0.06,
+      "dc_cvr_benchmark__textiles": 0.05,
+      "dc_cvr_benchmark__home_decor": 0.05,
+      "dc_sessions_drop": 0.10,
+      "dc_max_hr": 0.70,
+
+      "sess_mild": 0.10,
+      "sess_moderate": 0.20,
+      "sess_severe": 0.35,
+      "cvr_mild": 0.10,
+      "cvr_moderate": 0.20,
+      "cvr_severe": 0.35,
+      "bsr_mild": 50,
+      "bsr_moderate": 150,
+      "bsr_severe": 300,
+      "bb_mild": 0.10,
+      "bb_moderate": 0.20,
+      "bb_severe": 0.35,
+      "ret_mild": 0.15,
+      "ret_moderate": 0.30,
+      "ret_severe": 0.50,
+
+      "consec_mild_to_moderate": 3,
+      "consec_moderate_to_severe": 2,
+      "consec_reset_on_recovery": true,
+      "consec_dying_champion_persist": 2,
+
+      "wl_revenue": 500,
+      "wl_units": 20,
+
+      "seasonal_exception_months_lighting": "1,2",
+      "seasonal_exception_months_mirrors": "",
+      "seasonal_exception_months_textiles": "6,7,8",
+      "seasonal_exception_months_homedecor": "",
+      "seasonal_suppress_alerts": true,
+
+      "alert_mild": "TV_only",
+      "alert_moderate": "PH_dashboard",
+      "alert_severe": "PH_dashboard_immediate",
+      "alert_dying_champion": "PH_dashboard",
+
+      "sched_data_pull": "01:00",
+      "sched_scoring": "01:15",
+
+      "listing_status_check_enabled": true,
+      "suppression_alert_routing": "TL_immediate",
+      "stock_suppress_enabled": true,
+      "stock_suppress_threshold_days": 7,
+      "hr_use_organic_sessions": true,
+      "ppc_session_threshold": 0.20,
+
+      "impression_tracking_enabled": false,
+      "impression_early_warning_threshold": 0.80,
+      "ctr_tracking_enabled": false,
+      "ctr_decay_threshold": 0.15,
+      "keyword_tracking_enabled": false,
+      "keyword_drop_threshold": 20,
+      "content_hash_tracking_enabled": true,
+      "listing_change_correlation_days": 7,
+      "variation_check_enabled": true,
+      "family_session_stability_threshold": 0.10,
+      "review_tracking_enabled": false,
+      "review_rating_drop_threshold": 0.3,
+      "review_negative_velocity_multiplier": 2.0,
+      "account_health_check_enabled": true,
+      "multi_asin_decay_threshold": 3,
+      "competition_honeymoon_note_enabled": true,
+      "fee_change_correlation_enabled": true,
+      "fee_change_threshold_pct": 0.05,
+      "bb_classify_enabled": true,
+      "bb_loss_investigation_threshold": 0.15,
+      "marketplace_ids": "UK",
+      "momentum_detection_enabled": false,
+      "rising_star_hr_threshold": 0.85,
+      "rising_star_consec_weeks": 3,
+      "ppc_dependency_warning_threshold": 0.60,
+      "recovery_tracking_enabled": true,
+      "recovery_hr_threshold": 0.15,
+      "bsr_velocity_enabled": true,
+      "dow_normalisation_enabled": false
+    },
+
+    "margin_guard": {
+      "cogs_pct": 0.20,
+      "vat_pct": 0.20,
+      "return_processing_rate": 0.15,
+      "return_processing_rate__lighting": 0.15,
+      "return_processing_rate__mirrors": 0.20,
+      "return_processing_rate__textiles": 0.15,
+      "return_processing_rate__home_decor": 0.15,
+
+      "erosion_threshold_pp": 3.0,
+      "erosion_threshold_pp__lighting": 2.5,
+      "erosion_threshold_pp__mirrors": 4.0,
+
+      "baseline_days": 30,
+      "fee_increase_threshold_pct": 5.0,
+      "postage_increase_threshold_pct": 10.0,
+      "ppc_escalation_threshold_pct": 20.0,
+      "return_spike_threshold_pct": 30.0,
+      "replacement_spike_threshold_pct": 30.0,
+      "high_volume_revenue_threshold_gbp": 2000,
+
+      "band_purple_floor": 0.40,
+      "band_darkgreen_floor": 0.25,
+      "band_yellow_floor": 0.15,
+      "band_amber_floor": 0.00,
+
+      "alert_amber": "PH",
+      "alert_red": "OM,admin_manager",
+      "sched_tokens_max": 50000,
+
+      "min_orders_for_classification": 20,
+      "min_orders_for_alert": 30,
+      "min_orders_for_action_recommendation": 50,
+      "min_orders_kill_eligible": 100,
+
+      "window_watch_days": 7,
+      "window_alert_days": 30,
+      "window_action_days": 90,
+
+      "consec_watch_to_amber": 2,
+      "consec_amber_to_red_alert": 2,
+      "consec_red_to_kill_eligible": 3,
+      "consec_reset_on_recovery": true,
+
+      "conf_threshold_low": 10,
+      "conf_threshold_medium": 30,
+      "conf_threshold_high": 75,
+      "conf_threshold_verified": 150,
+
+      "kill_min_confidence": "VERIFIED",
+      "kill_require_ppc_reviewed": true,
+      "kill_seasonal_check": true,
+      "kill_require_human_approval": true,
+
+      "seasonal_exception_months_lighting": "1,2",
+      "seasonal_exception_months_textiles": "6,7,8",
+      "seasonal_exception_months_mirrors": "",
+      "seasonal_exception_months_homedecor": "",
+      "seasonal_suppress_kill_eligible": true
+    },
+
+    "ppc_monitor": {
+      "acos_target_default": 0.20,
+      "acos_target__lighting": 0.20,
+      "acos_target__mirrors": 0.22,
+      "acos_target__textiles": 0.18,
+      "acos_target__home_decor": 0.20,
+      "tacos_alert_threshold": 0.12,
+      "acos_spike_multiplier": 1.5,
+
+      "keyword_bleed_multiplier": 2.0,
+      "keyword_bleed_min_spend_gbp": 10,
+      "search_term_waste_multiplier": 2.5,
+      "search_term_waste_min_spend_gbp": 5,
+      "bid_opp_threshold": 0.5,
+      "bid_opp_min_orders": 10,
+
+      "budget_exhaustion_threshold_pct": 90,
+      "budget_exhaustion_time_uk": "14:00",
+      "campaign_critical_spend_gbp": 50,
+      "under_util_threshold_pct": 50,
+      "under_util_consecutive_days": 3,
+
+      "bleeding_giant_min_spend_gbp": 500,
+      "bleeding_giant_acos_excess_pp": 5,
+      "zero_conv_days": 14,
+      "zero_conv_min_spend_gbp": 20,
+      "impression_collapse_threshold_pct": 50,
+
+      "stock_critical_threshold": 10,
+      "stock_warning_threshold": 25,
+      "stock_reactivation_threshold": 25,
+      "ppc_reactivation_day": "Wednesday",
+      "stock_check_enabled": true,
+
+      "buy_box_check_enabled": true,
+      "buy_box_grace_period_mins": 60,
+      "buy_box_sb_sd_exempt": true,
+
+      "return_rate_warning_pct": 5,
+      "return_rate_warning_pct__textiles": 8,
+      "return_rate_critical_pct": 10,
+      "return_rate_critical_pct__textiles": 15,
+      "return_rate_severe_pct": 20,
+      "return_rate_min_orders": 5,
+      "return_rate_window_days": 14,
+      "return_rate_check_enabled": true,
+
+      "agent_run_timeout_mins": 55,
+      "max_alerts_per_run": 200,
+      "abort_on_missing_config": true,
+
+      "seasonal_exceptions__lighting": "Jan,Feb",
+      "seasonal_exceptions__textiles": "Jun,Jul,Aug",
+      "seasonal_relaxation_multiplier": 1.3,
+
+      "min_clicks_for_classification": 50,
+      "min_clicks_for_alert": 100,
+      "min_spend_for_alert_gbp": 10,
+      "min_impressions_for_collapse": 1000,
+      "min_orders_for_bid_opp": 10,
+
+      "conf_threshold_low": 50,
+      "conf_threshold_medium": 150,
+      "conf_threshold_high": 500,
+      "conf_threshold_verified": 1500,
+
+      "consec_watch_to_alert": 2,
+      "consec_acos_to_critical": 3,
+      "consec_zero_conv": 14,
+      "consec_reset_on_recovery": true
+    },
+
+    "sku_auditor": {
+      "nnv_threshold": 0,
+      "audit_frequency_days": 7,
+      "min_listing_completeness_pct": 80,
+      "data_quality_score_min": 0.70
+    },
+
+    "dev_acceleration": {
+      "pr_stale_threshold_days": 3,
+      "test_failure_alert_threshold": 2,
+      "build_timeout_minutes": 30
+    },
+
+    "shopify_seo": {
+      "seo_score_threshold": 50,
+      "protected_sku_revenue_floor": 500,
+      "qa_pass_rate": 0.90,
+      "title_max_chars": 70,
+      "meta_description_max_chars": 160,
+      "content_generation_batch_size": 10
+    }
+  }
+}

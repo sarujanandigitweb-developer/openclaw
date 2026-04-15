@@ -1,0 +1,8 @@
+{
+  "agent": "margin-guard",
+  "source_policy": "/opt/openclaw/policies/margin-guard.yaml",
+  "compiled_at": "2026-04-15T04:50:37.780799",
+  "landlock": true,
+  "nftables": true,
+  "postgres": true
+}

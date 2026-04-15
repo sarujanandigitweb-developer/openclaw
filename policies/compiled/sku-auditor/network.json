@@ -1,0 +1,13 @@
+{
+  "agent": "sku-auditor",
+  "type": "nftables",
+  "compiled_at": "2026-04-15T04:50:37.797295",
+  "allow": [
+    "localhost:5432",
+    "api.anthropic.com:443",
+    "sellercentral.amazon.co.uk:443"
+  ],
+  "deny": [
+    "*"
+  ]
+}

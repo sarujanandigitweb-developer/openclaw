@@ -1,0 +1,46 @@
+# /policies/asin-decay.yaml
+# Agent: ASIN Decay Monitor (Agent 2)
+# Purpose: Watches watchlist ASINs for session decay, calculates Health Ratio,
+#          identifies Dying Champions, writes alerts for Scout
+
+agent: asin-decay
+
+filesystem:
+  read:
+    # Required: agent reads its own config for decay thresholds
+    - /opt/openclaw/configs/asin/
+    # Required: agent reads shared runtime config (config_cache.json)
+    - /opt/openclaw/runtime/
+    # Required: agent reads its own logs for context
+    - /opt/openclaw/logs/asin/
+  write:
+    # Required: agent writes scoring logs, error logs, run logs
+    - /opt/openclaw/logs/asin/
+
+network:
+  allow:
+    # Required: Postgres database for reading snapshots and writing alerts
+    - localhost:5432
+    # Required: Claude API for future AI-assisted analysis
+    - api.anthropic.com:443
+    # Required: WhatsApp for SEVERE escalation alerts (via Scout integration)
+    - api.whatsapp.com:443
+  deny:
+    # Mandatory: block all other outbound connections
+    - "*"
+
+postgres:
+  role: openclaw_asin_decay
+  tables:
+    # Read-only source tables
+    - asin_watchlist: [SELECT]
+    - asin_daily_snapshots: [SELECT, INSERT, UPDATE]
+    - category_benchmarks: [SELECT, INSERT]
+    # Agent output tables (write)
+    - asin_decay_scores: [SELECT, INSERT]
+    - decay_alerts: [SELECT, INSERT]
+    - decay_agent_run_log: [SELECT, INSERT, UPDATE]
+    - keyword_tracking: [SELECT, INSERT]
+    - listing_change_log: [SELECT, INSERT]
+    # Escalation (immediate SEVERE alerts)
+    - escalation_display: [INSERT]

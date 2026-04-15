@@ -1,0 +1,8 @@
+{
+  "agent": "ppc-monitor",
+  "source_policy": "/opt/openclaw/policies/ppc-monitor.yaml",
+  "compiled_at": "2026-04-15T04:50:37.785053",
+  "landlock": true,
+  "nftables": true,
+  "postgres": true
+}

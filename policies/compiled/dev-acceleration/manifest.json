@@ -1,0 +1,8 @@
+{
+  "agent": "dev-acceleration",
+  "source_policy": "/opt/openclaw/policies/dev-acceleration.yaml",
+  "compiled_at": "2026-04-15T04:50:37.777083",
+  "landlock": true,
+  "nftables": true,
+  "postgres": true
+}

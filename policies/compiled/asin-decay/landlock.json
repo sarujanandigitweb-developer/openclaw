@@ -1,0 +1,20 @@
+{
+  "agent": "asin-decay",
+  "type": "landlock",
+  "compiled_at": "2026-04-15T04:50:37.772949",
+  "read_paths": [
+    "/opt/openclaw/configs/asin/",
+    "/opt/openclaw/runtime/",
+    "/opt/openclaw/logs/asin/"
+  ],
+  "write_paths": [
+    "/opt/openclaw/logs/asin/"
+  ],
+  "read_only_paths": [
+    "/opt/openclaw/configs/asin/",
+    "/opt/openclaw/runtime/"
+  ],
+  "read_write_paths": [
+    "/opt/openclaw/logs/asin/"
+  ]
+}

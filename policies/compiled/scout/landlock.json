@@ -1,0 +1,22 @@
+{
+  "agent": "scout",
+  "type": "landlock",
+  "compiled_at": "2026-04-15T04:50:37.789990",
+  "read_paths": [
+    "/opt/openclaw/configs/scout/",
+    "/opt/openclaw/runtime/",
+    "/opt/openclaw/logs/scout/",
+    "/opt/openclaw/agents/"
+  ],
+  "write_paths": [
+    "/opt/openclaw/logs/scout/"
+  ],
+  "read_only_paths": [
+    "/opt/openclaw/configs/scout/",
+    "/opt/openclaw/runtime/",
+    "/opt/openclaw/agents/"
+  ],
+  "read_write_paths": [
+    "/opt/openclaw/logs/scout/"
+  ]
+}

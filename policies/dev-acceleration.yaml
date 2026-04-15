@@ -1,0 +1,39 @@
+# /policies/dev-acceleration.yaml
+# Agent: Dev Acceleration (Agent 6)
+# Purpose: Monitors dev pipeline, stale PRs, blocked tasks, agent build progress
+
+agent: dev-acceleration
+
+filesystem:
+  read:
+    # Required: agent reads dev config
+    - /opt/openclaw/configs/dev/
+    # Required: shared runtime config
+    - /opt/openclaw/runtime/
+    # Required: own logs
+    - /opt/openclaw/logs/dev/
+  write:
+    # Required: agent writes dev signal logs
+    - /opt/openclaw/logs/dev/
+
+network:
+  allow:
+    # Required: Postgres for task data
+    - localhost:5432
+    # Required: Claude API
+    - api.anthropic.com:443
+    # Required: GitHub API for PR status checks
+    - github.com:443
+  deny:
+    # Mandatory: block all other outbound connections
+    - "*"
+
+postgres:
+  role: openclaw_dev_acceleration
+  tables:
+    - dev_tasks: [SELECT]
+    - sprint_log: [SELECT]
+    - registered_agents: [SELECT]
+    - dev_signals: [SELECT, INSERT]
+    - dev_alerts: [SELECT, INSERT]
+    - dev_accel_run_log: [SELECT, INSERT, UPDATE]

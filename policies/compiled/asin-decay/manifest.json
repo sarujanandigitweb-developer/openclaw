@@ -1,0 +1,8 @@
+{
+  "agent": "asin-decay",
+  "source_policy": "/opt/openclaw/policies/asin-decay.yaml",
+  "compiled_at": "2026-04-15T04:50:37.773654",
+  "landlock": true,
+  "nftables": true,
+  "postgres": true
+}

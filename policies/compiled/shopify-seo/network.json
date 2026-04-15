@@ -1,0 +1,13 @@
+{
+  "agent": "shopify-seo",
+  "type": "nftables",
+  "compiled_at": "2026-04-15T04:50:37.793846",
+  "allow": [
+    "localhost:5432",
+    "api.anthropic.com:443",
+    "ledsone.myshopify.com:443"
+  ],
+  "deny": [
+    "*"
+  ]
+}

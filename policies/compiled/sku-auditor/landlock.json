@@ -1,0 +1,20 @@
+{
+  "agent": "sku-auditor",
+  "type": "landlock",
+  "compiled_at": "2026-04-15T04:50:37.796913",
+  "read_paths": [
+    "/opt/openclaw/configs/sku/",
+    "/opt/openclaw/runtime/",
+    "/opt/openclaw/logs/sku/"
+  ],
+  "write_paths": [
+    "/opt/openclaw/logs/sku/"
+  ],
+  "read_only_paths": [
+    "/opt/openclaw/configs/sku/",
+    "/opt/openclaw/runtime/"
+  ],
+  "read_write_paths": [
+    "/opt/openclaw/logs/sku/"
+  ]
+}
